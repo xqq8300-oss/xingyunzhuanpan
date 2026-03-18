@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>转盘生成器</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 左侧：配置区 -->
+    <aside class="config-panel">
+      <h1>转盘生成器</h1>
+
+      <div class="form-group">
+        <label>转盘标题</label>
+        <input type="text" id="wheelTitle" placeholder="今晚吃什么" value="今晚吃什么">
+      </div>
+
+      <div class="form-group">
+        <label>选项列表 <span class="hint">(2-10个)</span></label>
+        <div id="optionsList" class="options-list">
+          <!-- 选项项由 JS 动态生成 -->
+        </div>
+        <button id="addOptionBtn" class="btn btn-secondary">+ 添加选项</button>
+      </div>
+
+      <div class="form-group">
+        <label>主题样式</label>
+        <div class="theme-selector">
+          <button class="theme-btn active" data-theme="bright" style="background: linear-gradient(135deg, #667eea, #764ba2)"></button>
+          <button class="theme-btn" data-theme="dark" style="background: linear-gradient(135deg, #2d3748, #1a202c)"></button>
+          <button class="theme-btn" data-theme="macaron" style="background: linear-gradient(135deg, #ffecd2, #fcb69f)"></button>
+          <button class="theme-btn" data-theme="ocean" style="background: linear-gradient(135deg, #2193b0, #6dd5ed)"></button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <button id="exportBtn" class="btn btn-primary">生成并下载</button>
+      </div>
+    </aside>
+
+    <!-- 右侧：预览区 -->
+    <main class="preview-panel">
+      <h2>实时预览</h2>
+      <div class="wheel-container">
+        <canvas id="wheelCanvas" width="400" height="400"></canvas>
+        <div class="wheel-pointer"></div>
+      </div>
+      <button id="previewSpinBtn" class="btn btn-primary">开始预览</button>
+      <div id="previewResult" class="result-display hidden"></div>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
